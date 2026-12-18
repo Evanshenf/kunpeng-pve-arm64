@@ -1,0 +1,23 @@
+diff --git a/drivers/acpi/arm64/iort.c b/drivers/acpi/arm64/iort.c
+--- a/drivers/acpi/arm64/iort.c
++++ b/drivers/acpi/arm64/iort.c
+@@ -2147,6 +2147,9 @@
+ 
+ 		case ACPI_IORT_NODE_NAMED_COMPONENT:
+ 			ncomp = (struct acpi_iort_named_component *)node->node_data;
++			if (!ncomp->memory_address_limit ||
++			    ncomp->memory_address_limit >= 64)
++				break;
+ 			local_limit = DMA_BIT_MASK(ncomp->memory_address_limit);
+ 			limit = min_not_zero(limit, local_limit);
+ 			break;
+@@ -2156,6 +2159,9 @@
+ 				break;
+ 
+ 			rc = (struct acpi_iort_root_complex *)node->node_data;
++			if (!rc->memory_address_limit ||
++			    rc->memory_address_limit >= 64)
++				break;
+ 			local_limit = DMA_BIT_MASK(rc->memory_address_limit);
+ 			limit = min_not_zero(limit, local_limit);
+ 			break;

@@ -44,3 +44,15 @@ Apache-2.0 SPDX notice. The repository does not redistribute the vLLM Ascend
 container image or Qwen model weights.
 
 Reference: <https://github.com/vllm-project/vllm-ascend/pull/12914>
+
+## Linux ARM64 and PCI P2PDMA
+
+The two kernel diffs below are distributed under GPL-2.0-only.
+Both target the Linux source packaged for PVE ARM64.
+
+- `patches/arm64-iort-dma-width.patch` modifies the ACPI IORT DMA limit scan.
+- `patches/pci-p2pdma-kunpeng-a120.patch` adapts Hou Tao's HiSilicon host
+  bridge entry from the [openEuler OLK-6.6 v4 series](https://mailweb.openeuler.org/archives/list/kernel%40openeuler.org/thread/CLKJF6LGY4OJ2LOO2JAY7FPJ6FVUACCQ/).
+
+两份内核补丁按 GPL-2.0-only 分发。IORT 修复针对启动阶段的 DMA 上限计算。
+可选的主桥条目移植自上述 openEuler 补丁系列。GHES 修复仅链接 Linux 上游提交。

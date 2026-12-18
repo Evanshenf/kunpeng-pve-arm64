@@ -1,0 +1,12 @@
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -558,6 +558,8 @@
+ 	{PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_QAT_402XX, 0},
+ 	{PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_QAT_420XX, 0},
+ 	{PCI_VENDOR_ID_INTEL,	PCI_DEVICE_ID_INTEL_QAT_6XXX, 0},
++	/* HiSilicon Kunpeng 920 root ports */
++	{PCI_VENDOR_ID_HUAWEI,	0xa120, 0},
+ 	{}
+ };
+ 

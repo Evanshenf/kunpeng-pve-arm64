@@ -104,6 +104,10 @@ If PCI, SMMU, and DMA remain functional, this is usually a boot-time robustness
 warning. It should still be reported to both the firmware vendor and Linux IORT
 maintainers; suppressing the log is not a substitute for a fix.
 
+We tested the [width guard](../../patches/arm64-iort-dma-width.patch) on
+`7.0.14-6-pve`. The warning disappeared after reboot. See the
+[validation steps and PCIe log notes](arm64-pcie-maintenance.md).
+
 ## 7. Generic Packages Attempt to Load an x86 Module on ARM64
 
 A generic `qemu-server` module list may attempt to load the x86-only `msr`

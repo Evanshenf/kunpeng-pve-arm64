@@ -92,6 +92,9 @@ find /sys/kernel/mm/cma -maxdepth 2 -type f -print -exec cat {} \;
 如果 PCI、SMMU 和 DMA 功能正常，该问题通常表现为启动期健壮性告警；仍应
 分别向固件和 Linux IORT 维护者反馈，不能通过隐藏日志代替修复。
 
+在 `7.0.14-6-pve` 上验证了[零位宽修复](../patches/arm64-iort-dma-width.patch)。
+实机重启后告警消失。参见[验证步骤与 PCIe 报文解析注意事项](arm64-pcie-maintenance.md)。
+
 ## 7. 通用包在 ARM64 加载 x86 模块
 
 通用 `qemu-server` 配置可能尝试加载 x86 专用 `msr` 模块，ARM64 上会产生
